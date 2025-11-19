@@ -182,11 +182,11 @@ sct_warp_template \
     -w warp_PAM50_t22sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2_mean.nii.gz
 
 
-# 3.2 Warp 4D fMRI (mc2 + STC) into PAM50 space
+# 3.2 Warp 4D fMRI (mc2 ) into PAM50 space
 sct_apply_transfo \
   -i sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2.nii.gz \
   -d ${SCT_DIR}/data/PAM50/template/PAM50_t2.nii.gz \
-  -w warp_PAM50_t22sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2_mean.nii.gz \
+  -w warp_sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2_mean2PAM50_t2.nii.gz \
   -o sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc22template.nii.gz \
   -x spline \
 
@@ -201,7 +201,7 @@ fslroi \
 sct_apply_transfo \
   -i sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2_mean_label-SC_seg.nii.gz \
   -d ${SCT_DIR}/data/PAM50/template/PAM50_t2.nii.gz \
-  -w warp_PAM50_t22sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2_mean.nii.gz \
+  -w warp_sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2_mean2PAM50_t2.nii.gz \
   -o sub-NSPilot043_ses-spinalcord_task-ForceAbs_bold_mc2_mean_label-SC_seg2template.nii.gz \
   -x nn \
 
